@@ -64,3 +64,8 @@ globalThis.fetch ??= () => Promise.reject(new Error("fetch is not available in t
 // в Jest её нет — объявляем глобально, иначе любой модуль, импортирующий
 // shared/config, падает на ReferenceError.
 (globalThis as typeof globalThis & { __IS_DEV__?: boolean }).__IS_DEV__ ??= false;
+
+// __API_URL__ подставляется DefinePlugin при сборке. В Jest берём значение
+// из окружения или используем локальный адрес json-server.
+(globalThis as typeof globalThis & { __API_URL__?: string }).__API_URL__ ??=
+  process.env.API_URL ?? "http://localhost:8000";

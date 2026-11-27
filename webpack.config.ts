@@ -1,9 +1,12 @@
 import type { Configuration } from "webpack";
 import { buildWebpackConfig } from "./config/build/buildWebpackConfig";
 import type { BuildEnv, BuildPaths } from "./config/build/types";
+import { getApiUrl, loadEnv } from "./config/loadEnv";
 import path from "path";
 
 export default (env: BuildEnv) => {
+  loadEnv();
+
   const paths: BuildPaths = {
     entry: path.resolve(__dirname, "src", "index.tsx"),
     build: path.resolve(__dirname, "build"),
@@ -22,6 +25,7 @@ export default (env: BuildEnv) => {
     paths,
     isDev,
     port: PORT,
+    apiUrl: getApiUrl(),
   });
 
   return config;

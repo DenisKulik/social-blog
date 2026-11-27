@@ -2,6 +2,9 @@ import { resolve } from "node:path";
 import type { StorybookConfig } from "@storybook/react-webpack5";
 import type { RuleSetRule } from "webpack";
 import webpack from "webpack";
+import { getApiUrl, loadEnv } from "../config/loadEnv";
+
+loadEnv();
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(ts|tsx)"],
@@ -82,6 +85,7 @@ const config: StorybookConfig = {
       // (debug-режим i18next).
       new webpack.DefinePlugin({
         __IS_DEV__: JSON.stringify(true),
+        __API_URL__: JSON.stringify(getApiUrl()),
       }),
     ];
 

@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { USER_LOCALSTORAGE_KEY } from "@/shared/const/localstorage";
 
-export const API_URL = "http://localhost:8000";
+export const API_URL = __API_URL__;
 
 /**
  * json-server в json-server/index.js защищает все маршруты, кроме /login,
