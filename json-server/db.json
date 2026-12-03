@@ -25,13 +25,73 @@
       "password": "123"
     }
   ],
+  "countries": [
+    {
+      "code": "RU",
+      "name": "Россия"
+    },
+    {
+      "code": "US",
+      "name": "США"
+    },
+    {
+      "code": "DE",
+      "name": "Германия"
+    },
+    {
+      "code": "FR",
+      "name": "Франция"
+    },
+    {
+      "code": "CN",
+      "name": "Китай"
+    },
+    {
+      "code": "GB",
+      "name": "Великобритания"
+    },
+    {
+      "code": "JP",
+      "name": "Япония"
+    },
+    {
+      "code": "BR",
+      "name": "Бразилия"
+    }
+  ],
+  "currencies": [
+    {
+      "code": "RUB",
+      "name": "Российский рубль",
+      "symbol": "₽"
+    },
+    {
+      "code": "USD",
+      "name": "Доллар США",
+      "symbol": "$"
+    },
+    {
+      "code": "EUR",
+      "name": "Евро",
+      "symbol": "€"
+    },
+    {
+      "code": "GBP",
+      "name": "Фунт стерлингов",
+      "symbol": "£"
+    },
+    {
+      "code": "CNY",
+      "name": "Китайский юань",
+      "symbol": "¥"
+    }
+  ],
   "profile": {
     "first": "Elon",
     "lastname": "Musk",
     "age": 55,
     "currency": "RUB",
-    "country": "Russia",
-    "city": "Moscow",
+    "country": "RU",
     "username": "admin",
     "avatar": "https://pic.rutubelist.ru/user/3b/27/3b2758ad5492a76b578f7ee072e4e894.jpg"
   }

@@ -1,15 +1,24 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchProfileData, PROFILE_ERROR } from "../services/fetchProfileData/fetchProfileData";
+import {
+  updateProfileData,
+  PROFILE_SAVE_ERROR,
+} from "../services/updateProfileData/updateProfileData";
 import type { ProfileSchema } from "../types/profile";
 
 export const profileInitialState: ProfileSchema = {
   isLoading: false,
+  isSaving: false,
 };
 
 export const profileSlice = createSlice({
   name: "profile",
   initialState: profileInitialState,
-  reducers: {},
+  reducers: {
+    clearError: (state) => {
+      delete state.error;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchProfileData.pending, (state) => {
@@ -23,6 +32,18 @@ export const profileSlice = createSlice({
       .addCase(fetchProfileData.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload ?? PROFILE_ERROR;
+      })
+      .addCase(updateProfileData.pending, (state) => {
+        state.isSaving = true;
+        delete state.error;
+      })
+      .addCase(updateProfileData.fulfilled, (state, action) => {
+        state.isSaving = false;
+        state.data = action.payload;
+      })
+      .addCase(updateProfileData.rejected, (state, action) => {
+        state.isSaving = false;
+        state.error = action.payload ?? PROFILE_SAVE_ERROR;
       });
   },
 });

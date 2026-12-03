@@ -1,4 +1,5 @@
 import { fetchProfileData } from "../services/fetchProfileData/fetchProfileData";
+import { updateProfileData } from "../services/updateProfileData/updateProfileData";
 import type { Profile } from "../types/profile";
 import { profileInitialState, profileReducer } from "./profileSlice";
 
@@ -7,8 +8,7 @@ const profile: Profile = {
   lastname: "Musk",
   age: 55,
   currency: "RUB",
-  country: "Russia",
-  city: "Moscow",
+  country: "RU",
   username: "admin",
   avatar: "avatar.jpg",
 };
@@ -51,5 +51,40 @@ describe("profileSlice", () => {
 
     expect(state.isLoading).toBe(false);
     expect(state.error).toBe("Не удалось загрузить профиль");
+  });
+
+  it("ставит isSaving при сохранении", () => {
+    const state = profileReducer(
+      profileInitialState,
+      updateProfileData.pending("requestId", profile),
+    );
+
+    expect(state.isSaving).toBe(true);
+    expect(state.error).toBeUndefined();
+  });
+
+  it("сохраняет данные при успешном сохранении", () => {
+    const state = profileReducer(
+      profileInitialState,
+      updateProfileData.fulfilled(profile, "requestId", profile),
+    );
+
+    expect(state.isSaving).toBe(false);
+    expect(state.data).toEqual(profile);
+  });
+
+  it("сохраняет ошибку при неудачном сохранении", () => {
+    const state = profileReducer(
+      profileInitialState,
+      updateProfileData.rejected(
+        new Error("fail"),
+        "requestId",
+        profile,
+        "Не удалось сохранить профиль",
+      ),
+    );
+
+    expect(state.isSaving).toBe(false);
+    expect(state.error).toBe("Не удалось сохранить профиль");
   });
 });

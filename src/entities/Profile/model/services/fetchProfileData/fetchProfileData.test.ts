@@ -9,8 +9,7 @@ const profile: Profile = {
   lastname: "Musk",
   age: 55,
   currency: "RUB",
-  country: "Russia",
-  city: "Moscow",
+  country: "RU",
   username: "admin",
   avatar: "avatar.jpg",
 };

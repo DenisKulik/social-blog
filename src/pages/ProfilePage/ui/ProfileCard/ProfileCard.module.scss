@@ -1,0 +1,63 @@
+.ProfileCard {
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--surface-color);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 8%),
+    0 8px 24px rgb(0 0 0 / 10%);
+}
+
+.header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.avatar {
+  flex-shrink: 0;
+  border: 4px solid var(--surface-color);
+  box-shadow:
+    0 0 0 1px var(--divider-color),
+    0 8px 20px rgb(0 0 0 / 16%);
+}
+
+.identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.username {
+  font-size: 15px;
+}
+
+.editButton {
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.error {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  color: #ff4d4f;
+  background: rgb(255 77 79 / 10%);
+  border-radius: 12px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+@media (width <= 576px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .editButton {
+    width: 100%;
+  }
+}
