@@ -16,7 +16,7 @@ UI-кит для изоляции — Storybook 10, тесты — Jest 30 (ts-j
 
 | Команда                                      | Что делает                                   |
 | -------------------------------------------- | -------------------------------------------- |
-| `pnpm start`                                 | dev-сервер webpack на порту 3000             |
+| `pnpm start`                                 | dev-сервер webpack на порту 4000             |
 | `pnpm build:prod` / `pnpm build:dev`         | сборка в `build/`                            |
 | `pnpm typecheck`                             | `tsc --noEmit`                               |
 | `pnpm lint` / `pnpm lint:fix`                | ESLint + Stylelint для `src/**/*.{css,scss}` |

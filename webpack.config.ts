@@ -16,7 +16,7 @@ export default (env: BuildEnv) => {
   };
 
   const mode = env.mode || "development";
-  const PORT = env.port || 3000;
+  const PORT = env.port || 4000;
 
   const isDev = mode === "development";
 

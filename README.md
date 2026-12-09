@@ -51,7 +51,7 @@ src/
 
 ```bash
 pnpm install
-pnpm start        # dev-сервер на http://localhost:3000
+pnpm start        # dev-сервер на http://localhost:4000
 ```
 
 ## Основные команды
