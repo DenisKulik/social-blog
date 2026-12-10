@@ -5,6 +5,8 @@ import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
 import { AppRoutes } from "@/shared/config";
+import { useAppSelector } from "@/app/providers/StoreProvider";
+import { getUserAuthData } from "@/entities/User";
 import * as cls from "./Sidebar.module.scss";
 
 interface NavItem {
@@ -19,13 +21,18 @@ const NAV_ITEMS: NavItem[] = [
   { to: AppRoutes.PROFILE, labelKey: "Профиль", icon: <UserOutlined /> },
 ];
 
+const PUBLIC_NAV_ITEMS = NAV_ITEMS.filter((item) => item.to !== AppRoutes.PROFILE);
+
 interface Props {
   className?: string;
 }
 
 export const Sidebar = ({ className }: Props) => {
   const { t } = useTranslation();
+  const authData = useAppSelector(getUserAuthData);
   const [collapsed, setCollapsed] = useState(false);
+
+  const navItems = authData ? NAV_ITEMS : PUBLIC_NAV_ITEMS;
 
   const onToggle = () => {
     setCollapsed((prev) => !prev);
@@ -37,7 +44,7 @@ export const Sidebar = ({ className }: Props) => {
         <MenuOutlined />
       </Button>
       <nav className={cls.nav}>
-        {NAV_ITEMS.map((item) => (
+        {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

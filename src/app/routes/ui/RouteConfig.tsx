@@ -3,6 +3,7 @@ import { lazy } from "react";
 import type { RouteProps } from "react-router-dom";
 import { AppRoutes } from "@/shared/config";
 import NotFoundPage from "@/pages/NotFoundPage";
+import { RequireAuth } from "./RequireAuth";
 
 const MainPage = lazy(() => import("@/pages/MainPage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
@@ -19,7 +20,11 @@ export const RouteConfig: Record<AppRoutes, RouteProps> = {
   },
   [AppRoutes.PROFILE]: {
     path: AppRoutes.PROFILE,
-    element: <ProfilePage />,
+    element: (
+      <RequireAuth>
+        <ProfilePage />
+      </RequireAuth>
+    ),
   },
   [AppRoutes.NOT_FOUND]: {
     path: "*",
