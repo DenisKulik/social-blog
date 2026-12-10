@@ -6,6 +6,7 @@
   "scripts": {
     "start": "webpack serve --env port=4000",
     "start:dev:server": "node ./json-server/index.js",
+    "start:dev": "concurrently -n client,server -c blue,green \"pnpm start\" \"pnpm start:dev:server\"",
     "build:prod": "webpack --env mode=production",
     "build:dev": "webpack --env mode=development",
     "storybook": "storybook dev -p 6006",
@@ -62,6 +63,7 @@
     "@types/webpack": "^5.28.5",
     "@types/webpack-bundle-analyzer": "^4.7.0",
     "babel-loader": "^10.1.1",
+    "concurrently": "^10.1.0",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.5",
     "eslint": "^10.11.0",
