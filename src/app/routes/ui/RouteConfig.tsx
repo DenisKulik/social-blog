@@ -7,6 +7,8 @@ import { RequireAuth } from "./RequireAuth";
 
 const MainPage = lazy(() => import("@/pages/MainPage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
+const ArticlesPage = lazy(() => import("@/pages/ArticlesPage"));
+const ArticleDetailPage = lazy(() => import("@/pages/ArticleDetailPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
 
 export const RouteConfig: Record<AppRoutes, RouteProps> = {
@@ -17,6 +19,14 @@ export const RouteConfig: Record<AppRoutes, RouteProps> = {
   [AppRoutes.ABOUT]: {
     path: AppRoutes.ABOUT,
     element: <AboutPage />,
+  },
+  [AppRoutes.ARTICLES]: {
+    path: AppRoutes.ARTICLES,
+    element: <ArticlesPage />,
+  },
+  [AppRoutes.ARTICLE_DETAIL]: {
+    path: AppRoutes.ARTICLE_DETAIL,
+    element: <ArticleDetailPage />,
   },
   [AppRoutes.PROFILE]: {
     path: AppRoutes.PROFILE,

@@ -1,0 +1,38 @@
+.ArticlesPage {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 1200px;
+  padding: 32px 20px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+.subtitle {
+  margin-bottom: 0 !important;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.search {
+  max-width: 420px;
+}
+
+.filterTags {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
