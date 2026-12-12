@@ -11,6 +11,8 @@ interface RenderWithProvidersOptions extends Omit<RenderOptions, "wrapper"> {
   withRouter?: boolean;
   /** Начальное состояние store (например, для данных в useSelector). */
   initialState?: Partial<StateSchema>;
+  /** Начальный URL MemoryRouter — нужен страницам с параметрами маршрута. */
+  initialEntries?: string[];
 }
 
 /**
@@ -20,14 +22,18 @@ interface RenderWithProvidersOptions extends Omit<RenderOptions, "wrapper"> {
  */
 export const renderWithProviders = (
   ui: ReactElement,
-  { withRouter = true, initialState, ...options }: RenderWithProvidersOptions = {},
+  { withRouter = true, initialState, initialEntries, ...options }: RenderWithProvidersOptions = {},
 ): RenderResult =>
   render(ui, {
     ...options,
     wrapper: ({ children }) => (
       <I18nextProvider i18n={testI18n}>
         <StoreProvider {...(initialState ? { initialState } : {})}>
-          {withRouter ? <MemoryRouter>{children}</MemoryRouter> : children}
+          {withRouter ? (
+            <MemoryRouter {...(initialEntries ? { initialEntries } : {})}>{children}</MemoryRouter>
+          ) : (
+            children
+          )}
         </StoreProvider>
       </I18nextProvider>
     ),

@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { USER_LOCALSTORAGE_KEY } from "@/shared/const/localstorage";
+import { fetchUsersList, USERS_LIST_ERROR } from "../services/fetchUsersList/fetchUsersList";
 import { type User, type UserSchema } from "../types/user";
 
 const initialState: UserSchema = {};
@@ -23,6 +24,21 @@ export const userSlice = createSlice({
       delete state.authData;
       localStorage.removeItem(USER_LOCALSTORAGE_KEY);
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUsersList.pending, (state) => {
+        state.usersIsLoading = true;
+        delete state.usersError;
+      })
+      .addCase(fetchUsersList.fulfilled, (state, action) => {
+        state.usersIsLoading = false;
+        state.users = action.payload;
+      })
+      .addCase(fetchUsersList.rejected, (state, action) => {
+        state.usersIsLoading = false;
+        state.usersError = action.payload ?? USERS_LIST_ERROR;
+      });
   },
 });
 

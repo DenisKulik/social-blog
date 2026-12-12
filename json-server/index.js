@@ -39,9 +39,32 @@ server.post("/login", (req, res) => {
   }
 });
 
+// Публичный список авторов для отображения имён и аватаров.
+// Пароли наружу не отдаём, даже если пользователь авторизован.
+server.get("/users", (req, res) => {
+  try {
+    const db = JSON.parse(fs.readFileSync(path.resolve(__dirname, "db.json"), "UTF-8"));
+    const users = (db.users ?? []).map((user) => {
+      const publicUser = { ...user };
+      delete publicUser.password;
+      return publicUser;
+    });
+
+    return res.json(users);
+  } catch (e) {
+    console.log(e);
+    return res.status(500).json({ message: e.message });
+  }
+});
+
 // проверяем, авторизован ли пользователь
 server.use((req, res, next) => {
-  if (!req.headers.authorization) {
+  // Статьи и комментарии — публичный контент блога: список, детальную
+  // страницу и обсуждение можно читать без входа, остальные данные
+  // закрыты авторизацией.
+  const isPublicArticleRead = req.method === "GET" && /^\/(articles|comments)(\/|$)/.test(req.path);
+
+  if (!req.headers.authorization && !isPublicArticleRead) {
     return res.status(403).json({ message: "AUTH ERROR" });
   }
 
