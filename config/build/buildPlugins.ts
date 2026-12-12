@@ -11,7 +11,12 @@ import ReactRefreshWebpackPlugin from "@pmmmwh/react-refresh-webpack-plugin";
 import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer";
 import type { BuildOptions } from "./types/config";
 
-export function buildPlugins({ paths, isDev, apiUrl }: BuildOptions): WebpackPluginInstance[] {
+export function buildPlugins({
+  paths,
+  isDev,
+  apiUrl,
+  analyze,
+}: BuildOptions): WebpackPluginInstance[] {
   return [
     new HTMLWebpackPlugin({
       template: paths.html,
@@ -38,12 +43,9 @@ export function buildPlugins({ paths, isDev, apiUrl }: BuildOptions): WebpackPlu
       __IS_DEV__: JSON.stringify(isDev),
       __API_URL__: JSON.stringify(apiUrl),
     }),
-    ...(isDev
-      ? [
-          new ReactRefreshWebpackPlugin(),
-          new HotModuleReplacementPlugin(),
-          new BundleAnalyzerPlugin({ openAnalyzer: false }),
-        ]
-      : []),
+    ...(isDev ? [new ReactRefreshWebpackPlugin(), new HotModuleReplacementPlugin()] : []),
+    // Анализатор поднимает собственный сервер на порту 8888 и не даёт
+    // процессу завершиться, поэтому запускаем его только по явному флагу.
+    ...(isDev && analyze ? [new BundleAnalyzerPlugin({ openAnalyzer: false })] : []),
   ];
 }

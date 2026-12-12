@@ -17,6 +17,7 @@ export default (env: BuildEnv) => {
 
   const mode = env.mode || "development";
   const PORT = env.port || 4000;
+  const analyze = Boolean(env.analyze);
 
   const isDev = mode === "development";
 
@@ -26,6 +27,7 @@ export default (env: BuildEnv) => {
     isDev,
     port: PORT,
     apiUrl: getApiUrl(),
+    analyze,
   });
 
   return config;
